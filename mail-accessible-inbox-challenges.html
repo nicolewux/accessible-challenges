@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<!-- a11y: skip link, named landmarks, focus styles, contrast, reduced-motion -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The inbox challenge—Accessible by Design · Yahoo Mail</title>
+  <style>
+    @font-face {
+      font-family: 'Yahoo Product Sans VF';
+      src: url('https://s.yimg.com/bw/fonts/yahoo-product-sans-vf.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ── UDS spectrum tokens (inline) ── */
+    :root {
+      --brand:        125 46 255;   /* purple-9  */
+      --purple-0:     248 244 255;
+      --purple-1:     235 229 255;
+      --purple-deep:  61 0 128;     /* ~purple-12 */
+      --carbon-13:    20 20 20;
+      --carbon-10:    50 50 50;
+      --carbon-7:     106 106 106;
+      --gray-0:       255 255 255;
+      --gray-1:       245 248 250;
+      --gray-2:       240 243 245;
+      --gray-3:       224 228 233;
+      --gray-8:       110 119 128;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Yahoo Product Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: rgb(var(--gray-1));
+      color: rgb(var(--carbon-13));
+      line-height: 1.6;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(155deg, #0e001f 0%, #2d0060 40%, #7d2eff 100%);
+      color: white;
+      padding: clamp(60px, 10vw, 120px) clamp(24px, 6vw, 80px) clamp(60px, 8vw, 100px);
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 32px;
+    }
+
+    .hero-title {
+      font-size: clamp(52px, 10vw, 108px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .accent { color: rgba(200, 168, 255, 0.95); }
+
+    .hero-subtitle {
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 auto;
+      max-width: 760px;
+      font-style: normal;
+    }
+
+    /* ── Shared section wrapper ── */
+    .section-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: clamp(56px, 8vw, 96px) clamp(24px, 5vw, 56px);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgb(var(--brand));
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: rgb(var(--carbon-13));
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-body {
+      font-size: clamp(16px, 1.8vw, 18px);
+      line-height: 1.75;
+      color: rgb(var(--carbon-10));
+    }
+
+    .section-body p + p { margin-top: 18px; }
+    .section-body a {
+      color: rgb(var(--brand));
+      text-decoration: underline;
+    }
+    .section-body a:hover { color: rgb(var(--purple-deep)); }
+
+    /* ── Section backgrounds ── */
+    .section-before  { background: white; }
+    .section-after   { background: white; }
+    .section-result  { background: rgb(var(--gray-1)); }
+    .section-work    { background: rgb(var(--gray-1)); }
+
+    /* ── Context section ── */
+    .section-context { background: rgb(var(--purple-0)); }
+    .section-context .section-heading { color: rgb(var(--purple-deep)); }
+    .section-context .section-body p strong { color: rgb(var(--carbon-13)); }
+
+    /* ── Card (used for feature grid + steps) ── */
+    .card {
+      margin-top: 32px;
+      margin-bottom: 44px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgb(var(--gray-3));
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      background: white;
+      padding: clamp(28px, 4vw, 48px);
+    }
+    .card-title {
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 800;
+      color: #1a1a1a;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    /* ── Feature grid (who we built for) ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 32px;
+    }
+    .feature-item {
+      border-top: 1px solid rgb(208, 213, 219);
+      padding: 16px 0 4px;
+    }
+    .feature-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgb(var(--brand));
+      margin-bottom: 8px;
+    }
+    .feature-head {
+      font-size: clamp(15px, 1.7vw, 18px);
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .feature-desc {
+      font-size: clamp(13px, 1.4vw, 15px);
+      color: rgb(var(--carbon-10));
+      line-height: 1.5;
+    }
+    @media (max-width: 720px) {
+      .feature-grid { grid-template-columns: 1fr; gap: 0; }
+    }
+
+    /* ── Barriers (the before) ── */
+    .barrier-list { margin-top: 32px; }
+    .barrier-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 28px;
+      padding: 22px 0;
+      border-top: 1px solid rgb(var(--gray-3));
+    }
+    .barrier-ref {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgb(var(--brand));
+      padding-top: 2px;
+    }
+    .barrier-name {
+      font-size: clamp(16px, 1.9vw, 20px);
+      font-weight: 700;
+      color: rgb(var(--carbon-13));
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .barrier-desc {
+      font-size: clamp(14px, 1.5vw, 16px);
+      color: rgb(var(--carbon-10));
+      line-height: 1.5;
+    }
+    @media (max-width: 640px) {
+      .barrier-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    /* ── Steps (the work) ── */
+    .steps-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+    .step-num {
+      font-size: clamp(44px, 6vw, 64px);
+      font-weight: 800;
+      color: rgb(var(--brand));
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .step-head {
+      font-size: clamp(17px, 2vw, 20px);
+      font-weight: 700;
+      color: rgb(var(--carbon-13));
+      margin: 14px 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .step-desc {
+      font-size: clamp(14px, 1.5vw, 16px);
+      color: rgb(var(--carbon-10));
+      line-height: 1.55;
+    }
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    /* ── Stat displays ── */
+    .stat-split {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.85fr) 1.15fr;
+      gap: 36px 56px;
+      align-items: center;
+    }
+    .stat-big {
+      font-size: clamp(72px, 13vw, 132px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: rgb(var(--brand));
+    }
+    .stat-big .unit {
+      font-size: 0.56em;
+      font-weight: 700;
+      margin-left: 2px;
+      letter-spacing: -0.02em;
+    }
+    .stat-caption {
+      font-size: clamp(13px, 1.5vw, 15px);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: rgb(var(--carbon-7));
+      margin-top: 16px;
+      line-height: 1.45;
+    }
+    .support-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .support-item { border-top: 1px solid rgb(var(--gray-3)); padding-top: 14px; }
+    .support-num {
+      font-size: clamp(30px, 4.5vw, 44px);
+      font-weight: 800;
+      color: rgb(var(--carbon-13));
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .support-label {
+      font-size: 14px;
+      color: rgb(var(--carbon-7));
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    @media (max-width: 640px) {
+      .stat-split { grid-template-columns: 1fr; }
+    }
+
+    /* ── "What we'll change next" list ── */
+    .next-list { margin-top: 24px; padding: 0; list-style: none; }
+    .next-list li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 14px;
+      font-size: clamp(15px, 1.7vw, 18px);
+      color: rgb(var(--carbon-10));
+      line-height: 1.5;
+    }
+    .next-list li::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 11px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgb(var(--brand));
+    }
+
+    /* ── Interactive annotation ── */
+    .annotation {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .annotation__stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgb(var(--gray-3));
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      background: #1a1430;
+      line-height: 0;
+    }
+    .annotation__img { display: block; width: 100%; height: auto; }
+    .annotation__pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: rgb(var(--brand));
+      color: #fff;
+      font: 700 14px/1 'Yahoo Product Sans VF', sans-serif;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .annotation__pin:hover { transform: translate(-50%, -50%) scale(1.12); }
+    .annotation__pin[aria-current="true"] {
+      background: #fff;
+      color: rgb(var(--brand));
+      box-shadow: 0 0 0 4px rgba(125, 46, 255, 0.55), 0 2px 8px rgba(0,0,0,0.35);
+    }
+    .annotation__panel {
+      border-radius: 14px;
+      border: 1px solid rgb(var(--gray-3));
+      background: white;
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .annotation__panel-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .annotation__badge {
+      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgb(var(--brand)); color: #fff;
+      font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .annotation__label { font-size: clamp(17px, 2vw, 20px); font-weight: 700; color: rgb(var(--carbon-13)); letter-spacing: -0.01em; line-height: 1.2; }
+    .annotation__row { border-top: 1px solid rgb(var(--gray-3)); padding: 12px 0; }
+    .annotation__key { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--brand)); margin-bottom: 4px; }
+    .annotation__val { font-size: clamp(14px, 1.5vw, 16px); color: rgb(var(--carbon-10)); line-height: 1.55; }
+    .annotation__val code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.9em; background: rgb(var(--gray-2)); padding: 1px 6px; border-radius: 4px; color: rgb(var(--carbon-13)); }
+    .annotation-hint { font-size: 13px; color: rgb(var(--carbon-7)); margin-top: 16px; }
+    @media (max-width: 720px) {
+      .annotation { grid-template-columns: 1fr; }
+    }
+
+    /* ── Focus styles ── */
+    :focus-visible {
+      outline: 2px solid rgb(var(--brand));
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* ── Visually hidden (screen-reader only) ── */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 0;
+      background: white;
+      color: rgb(var(--brand));
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      z-index: 10000;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── Reduced motion ── */
+    /* a11y: kill-switch disables all transitions/animations for prefers-reduced-motion users */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: rgb(var(--gray-3)); }
+
+    /* ── Closing ── */
+    .section-close {
+      background: linear-gradient(160deg, #0e001f 0%, #3d0080 100%);
+      color: white;
+      text-align: center;
+      padding: clamp(56px, 8vw, 96px) 24px;
+    }
+    .section-close .section-label { color: rgba(200, 168, 255, 0.8); }
+    .section-close .stat-big {
+      color: #fff;
+      text-align: center;
+      margin: 0 auto 8px;
+    }
+    .section-close .section-heading {
+      color: white;
+      max-width: 620px;
+      margin: 0 auto 12px;
+    }
+    .section-close .section-body {
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <main id="main-content" tabindex="-1">
+
+  <!-- ── Page header ────────────────────────────────────────── -->
+  <header style="background: #0e001f; text-align: center; padding: 14px 24px; font-family: 'Yahoo Product Sans VF', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #E1D9FF;">
+    The inbox challenge &nbsp;·&nbsp; Case Study &nbsp;·&nbsp; 2026
+  </header>
+
+  <!-- ── 1. Hero: The Why ─────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <h1 id="hero-heading" class="hero-title">A challenge<br>everyone can <span class="accent">play.</span></h1>
+    <p class="hero-subtitle">How accessibility turned Yahoo&#39;s inbox challenge from a feature some users couldn&#39;t start into one that works for everyone.</p>
+  </section>
+
+  <!-- ── 2. The reality / what it is ──────────────────────────── -->
+  <section class="section-work" aria-labelledby="reality-heading">
+    <div class="section-inner">
+      <p class="section-label">The challenge</p>
+      <h2 id="reality-heading" class="section-heading">Email triage, turned into a game.</h2>
+      <div class="section-body">
+        <p>The inbox challenge made cleaning out cluttered inboxes feel like play. Every email users deleted, read, or archived earned points toward three milestones—each one unlocked a themed animation and trophy. Delightful by design, it rewarded healthy email habits, and players could pause or opt out at any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 3. The challenge: it had to work for everyone + barriers ── -->
+  <section class="section-work" style="background: #fff;" aria-labelledby="who-heading">
+    <div class="section-inner">
+      <p class="section-label">The issues</p>
+      <h2 id="who-heading" class="section-heading">It had to work for everyone.</h2>
+      <div class="section-body">
+        <p>Dialogs and animations that excited most users <strong>shut others out</strong>. For some users, the challenge wouldn&#39;t even start. Before remediation, several other barriers blocked the onboarding experience.</p>
+      </div>
+      <div style="margin-top: 32px; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.06), 0 0 0 1px rgb(var(--gray-3));">
+        <video controls preload="metadata" style="display: block; width: 100%; max-height: 560px; background: #060608;" aria-label="Holiday Inbox Challenge accessibility testing session">
+          <source src="inbox-challenge-deck/holiday-inbox-challenge-testing.mp4" type="video/mp4">
+          <track kind="captions" src="inbox-challenge-deck/holiday-inbox-challenge-testing.vtt" srclang="en" label="English captions">
+          Your browser doesn&#39;t support embedded video.
+        </video>
+      </div>
+      <div style="display: flex; align-items: stretch; gap: 40px; max-width: 560px; margin: 64px auto 0; text-align: center;">
+        <div class="support-item" style="flex: 1; border-top: none; padding-top: 0;">
+          <div class="support-num">15</div>
+          <p class="support-label">Total issues, across 8 areas</p>
+        </div>
+        <div aria-hidden="true" style="width: 1px; background: rgb(var(--gray-3)); flex: none;"></div>
+        <div class="support-item" style="flex: 1; border-top: none; padding-top: 0;">
+          <div class="support-num">4</div>
+          <p class="support-label">Critical issues—all remediation-ready</p>
+        </div>
+      </div>
+      <div class="barrier-list">
+        <div class="barrier-row">
+          <div class="barrier-ref">WCAG 1.1.1</div>
+          <div>
+            <p class="barrier-name">Missing alt text</p>
+            <p class="barrier-desc">The profile image had no text alternative—screen-reader users got no context at all.</p>
+          </div>
+        </div>
+        <div class="barrier-row">
+          <div class="barrier-ref">WCAG 4.1.2</div>
+          <div>
+            <p class="barrier-name">No name, role, or value</p>
+            <p class="barrier-desc">Custom dialog controls exposed no accessible name or role; screen readers couldn&#39;t identify them.</p>
+          </div>
+        </div>
+        <div class="barrier-row">
+          <div class="barrier-ref">WCAG 1.4.3</div>
+          <div>
+            <p class="barrier-name">Low-contrast text</p>
+            <p class="barrier-desc">Grey dialog copy fell below minimum contrast, unreadable for low-vision users.</p>
+          </div>
+        </div>
+        <div class="barrier-row">
+          <div class="barrier-ref">WCAG 1.4.11</div>
+          <div>
+            <p class="barrier-name">Non-text contrast</p>
+            <p class="barrier-desc">Trophy-carousel buttons and dialog borders failed non-text contrast requirements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 5. The work: process ─────────────────────────────────── -->
+  <section class="section-work" aria-labelledby="work-heading">
+    <div class="section-inner">
+      <p class="section-label">The work</p>
+      <h2 id="work-heading" class="section-heading">Accessibility, annotated.</h2>
+      <div class="section-body">
+        <p>Accessibility requirements were embedded directly into design so developers had clear guidance for building inclusive experiences from the start. Specifications covered semantics, ARIA usage, screen reader announcements, focus order, keyboard interactions, dynamic states, motion behavior, and more.</p>
+        <p style="font-weight: 700;">Select a numbered marker to show the accessibility specification.<span class="visually-hidden"> Use Tab to move between the markers; each one updates the panel.</span></p>
+      </div>
+      <div class="annotation">
+        <div class="annotation__stage">
+          <img class="annotation__img" src="inbox-challenge-deck/challenge-modal-clean.png" alt="The Merry Inbox Challenge modal — a snowy dialog with an eyebrow, heading, body text, a Join later and a Get started button, a close button, a snowfall pause control, and a snowman illustration.">
+          <button class="annotation__pin" type="button" data-id="1" style="left:20%;top:23%" aria-label="Annotation 1: Modal dialog"><span aria-hidden="true">1</span></button>
+          <button class="annotation__pin" type="button" data-id="2" style="left:64%;top:28%" aria-label="Annotation 2: Close button"><span aria-hidden="true">2</span></button>
+          <button class="annotation__pin" type="button" data-id="3" style="left:70%;top:69%" aria-label="Annotation 3: Pause snowfall animation button"><span aria-hidden="true">3</span></button>
+          <button class="annotation__pin" type="button" data-id="4" style="left:23%;top:73%" aria-label="Annotation 4: Join later button"><span aria-hidden="true">4</span></button>
+          <button class="annotation__pin" type="button" data-id="5" style="left:33%;top:73%" aria-label="Annotation 5: Get started button"><span aria-hidden="true">5</span></button>
+        </div>
+        <div class="annotation__panel" id="annotation-panel" aria-live="polite">
+          <div class="annotation__panel-top"><span class="annotation__badge" aria-hidden="true">1</span><span class="annotation__label">Modal dialog</span></div>
+          <div class="annotation__row"><div class="annotation__key">Role</div><div class="annotation__val"><code>dialog</code> — announced as a modal dialog, labelled by the &ldquo;Merry Inbox Challenge&rdquo; heading.</div></div>
+          <div class="annotation__row"><div class="annotation__key">Focus</div><div class="annotation__val">Focus is locked inside the modal until the user takes an action or dismisses it.</div></div>
+          <div class="annotation__row"><div class="annotation__key">Keyboard</div><div class="annotation__val"><code>Tab</code> cycles through controls · <code>Esc</code> closes the modal.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── The impact: performance (moved after The work) ───────── -->
+  <section class="section-result" style="background: rgb(var(--purple-0));" aria-labelledby="impact-heading">
+    <div class="section-inner">
+      <p class="section-label">The performance</p>
+      <h2 id="impact-heading" class="section-heading" style="color: rgb(var(--purple-deep));">The results followed.</h2>
+      <div class="section-body">
+        <p>$143K is the headline—but sustained engagement is the proof. People wanted to keep playing.</p>
+      </div>
+      <div class="stat-split">
+        <div>
+          <div class="stat-big">$143<span class="unit">K</span></div>
+          <p class="stat-caption">incremental revenue over a<br>single challenge run</p>
+        </div>
+        <div class="support-grid">
+          <div class="support-item">
+            <div class="support-num">9.65M</div>
+            <p class="support-label">Users started the challenge</p>
+          </div>
+          <div class="support-item">
+            <div class="support-num">96%</div>
+            <p class="support-label">Fewer opt-outs vs. prior run</p>
+          </div>
+          <div class="support-item">
+            <div class="support-num">+6.19%</div>
+            <p class="support-label">Emails deleted</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 6. Who we built for (three groups) ───────────────────── -->
+  <section class="section-after" aria-labelledby="research-overview">
+    <div class="section-inner">
+      <p class="section-label">The research</p>
+      <h2 id="research-overview" class="section-heading">Benchmarked the current experience and identified opportunities.</h2>
+      <div class="section-body">
+        <p>We partnered with Fable research to validate patterns, refine interactions, and test experiences with real users and assistive technologies. Eight user interviews were conducted across three groups.</p>
+      </div>
+      <div class="card">
+        <h3 id="who-card-heading" class="card-title">Three groups, three sets of access needs</h3>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <p class="feature-eyebrow">Magnification</p>
+            <p class="feature-head">Low-vision users</p>
+            <p class="feature-desc">Screen-magnification users hit low-contrast UI and snow animations that were nearly invisible at scale.</p>
+          </div>
+          <div class="feature-item">
+            <p class="feature-eyebrow">Cognitive</p>
+            <p class="feature-head">Cognitive access needs</p>
+            <p class="feature-desc">Needed clearer expectations, control over animations, and point tracking that kept them motivated rather than confused.</p>
+          </div>
+          <div class="feature-item">
+            <p class="feature-eyebrow">Screen reader</p>
+            <p class="feature-head">Non-visual users</p>
+            <p class="feature-desc">Missing alt text and ARIA roles on custom controls made the challenge unusable before remediation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="divider"></div>
+
+  <!-- ── 8. The research + what's next ────────────────────────── -->
+  <section class="section-context" aria-labelledby="research-heading">
+    <div class="section-inner">
+      <p class="section-label">The impact</p>
+      <h2 id="research-heading" class="section-heading">User approved.</h2>
+      <div class="section-body">
+        <p>Users with access needs found the inbox challenge motivates healthy behaviors and the styling and design is welcoming. Some users expressed how helpful and useful gamification of inbox cleanliness could be for them. Multiple participants shared that cleaning their inbox is a challenge and fun activities like this could help motivate them with a delightful experience. We learned a lot and plan to implement even more positive changes in the next iterations.</p>
+      </div>
+      <div class="stat-split">
+        <div>
+          <div class="stat-big">83</div>
+          <p class="stat-caption">accessibility usability score<br>vs. 67 industry average</p>
+        </div>
+        <div>
+          <p style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--brand)); margin-bottom: 4px;">What we&#39;ll change next</p>
+          <ul class="next-list">
+            <li>Give users control over when animations play.</li>
+            <li>Track points cumulatively across every milestone.</li>
+            <li>Set clearer expectations up front about the reward.</li>
+            <li>Make animations more visible when magnified.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ── 9. Close ─────────────────────────────────────────────── -->
+  <section class="section-close" aria-labelledby="close-heading">
+    <div class="stat-big" aria-hidden="true">100%</div>
+    <h2 id="close-heading" class="section-heading">would recommend the inbox challenge.</h2>
+    <div class="section-body">
+      <p>100% of users with access needs said they&#39;d recommend the inbox challenge.</p>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────────── -->
+  <footer style="text-align: center; padding: 24px; font-family: 'Yahoo Product Sans VF', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7d2eff;">
+    Yahoo Inclusive Design &nbsp;·&nbsp; Nicole Woodson
+  </footer>
+
+  <script>
+    (function () {
+      var DATA = {
+        "1": { label: "Modal dialog", rows: [
+          ["Role", "<code>dialog</code> — announced as a modal dialog, labelled by the &ldquo;Merry Inbox Challenge&rdquo; heading."],
+          ["Focus", "Focus is locked inside the modal until the user takes an action or dismisses it."],
+          ["Keyboard", "<code>Tab</code> cycles through controls · <code>Esc</code> closes the modal."]
+        ]},
+        "2": { label: "Close", rows: [
+          ["Name", "&ldquo;Close&rdquo;"],
+          ["Role", "Button — a screen reader announces &ldquo;Close, button.&rdquo;"],
+          ["Keyboard", "<code>Tab</code> to focus · <code>Enter</code> or <code>Space</code> to activate · <code>Esc</code> also closes."]
+        ]},
+        "3": { label: "Pause snowfall animation", rows: [
+          ["Name", "&ldquo;Pause snowfall animation&rdquo;"],
+          ["Role", "Button — announces &ldquo;Pause snowfall animation, button.&rdquo;"],
+          ["Why it matters", "WCAG 2.2.2 — moving content must be pausable. This control stops the snowfall for users who need reduced motion or a calmer view."]
+        ]},
+        "4": { label: "Join later", rows: [
+          ["Name", "&ldquo;Join later&rdquo;"],
+          ["Role", "Button (secondary) — announces &ldquo;Join later, button.&rdquo;"],
+          ["Keyboard", "<code>Tab</code> to focus · <code>Enter</code> or <code>Space</code> to activate."]
+        ]},
+        "5": { label: "Get started", rows: [
+          ["Name", "&ldquo;Get started&rdquo;"],
+          ["Role", "Button (primary) — announces &ldquo;Get started, button.&rdquo;"],
+          ["Keyboard", "<code>Tab</code> to focus · <code>Enter</code> or <code>Space</code> to activate."]
+        ]}
+      };
+      var panel = document.getElementById('annotation-panel');
+      var pins = Array.prototype.slice.call(document.querySelectorAll('.annotation__pin'));
+      if (!panel || !pins.length) return;
+      function render(id) {
+        var d = DATA[id];
+        if (!d) return;
+        var html = '<div class="annotation__panel-top"><span class="annotation__badge" aria-hidden="true">' + id + '</span><span class="annotation__label">' + d.label + '</span></div>';
+        d.rows.forEach(function (r) {
+          html += '<div class="annotation__row"><div class="annotation__key">' + r[0] + '</div><div class="annotation__val">' + r[1] + '</div></div>';
+        });
+        panel.innerHTML = html;
+        pins.forEach(function (p) { p.setAttribute('aria-current', p.getAttribute('data-id') === id ? 'true' : 'false'); });
+      }
+      pins.forEach(function (p) {
+        p.addEventListener('click', function () { render(p.getAttribute('data-id')); });
+        p.addEventListener('focus', function () { render(p.getAttribute('data-id')); });
+      });
+      render('1');
+    })();
+  </script>
+
+</body>
+</html>
